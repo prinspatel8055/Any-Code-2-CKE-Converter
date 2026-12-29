@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CodeCraft CKE Converter Documentation</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 15mm 18mm 15mm;
+      @bottom-center {
+        content: "CodeCraft CKE Converter  |  Page " counter(page) " of " counter(pages);
+        color: #64748b;
+        font-size: 9px;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #102033;
+      background: #f5f7fb;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      line-height: 1.62;
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 0 42px 48px;
+      box-shadow: 0 30px 90px rgba(15, 23, 42, 0.10);
+    }
+    .cover {
+      min-height: 960px;
+      margin: 0 -42px 42px;
+      padding: 110px 58px 58px;
+      color: #ffffff;
+      background:
+        linear-gradient(135deg, rgba(20, 184, 166, 0.88), rgba(79, 70, 229, 0.90)),
+        linear-gradient(45deg, #07111f, #0f172a);
+      page-break-after: always;
+    }
+    .doc-label {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.34);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .cover h1 {
+      margin: 34px 0 18px;
+      color: #ffffff;
+      font-size: 58px;
+      line-height: 1.05;
+      letter-spacing: 0;
+      border: 0;
+    }
+    .subtitle {
+      max-width: 760px;
+      color: rgba(255,255,255,0.86);
+      font-size: 20px;
+      line-height: 1.65;
+    }
+    .cover-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 70px;
+    }
+    .cover-grid span {
+      border: 1px solid rgba(255,255,255,0.26);
+      border-radius: 8px;
+      padding: 16px;
+      background: rgba(255,255,255,0.10);
+      font-weight: 750;
+    }
+    h1 {
+      margin: 46px 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
+      color: #0f172a;
+      font-size: 34px;
+      line-height: 1.15;
+      page-break-after: avoid;
+    }
+    h2 {
+      margin: 34px 0 12px;
+      color: #0f766e;
+      font-size: 24px;
+      line-height: 1.2;
+      page-break-after: avoid;
+    }
+    h3 {
+      margin: 24px 0 8px;
+      color: #334155;
+      font-size: 18px;
+      page-break-after: avoid;
+    }
+    p { margin: 10px 0 14px; color: #334155; }
+    a { color: #0f766e; font-weight: 700; text-decoration: none; }
+    table {
+      width: 100%;
+      margin: 16px 0 24px;
+      border-collapse: collapse;
+      border: 1px solid #dbe5ee;
+      border-radius: 8px;
+      overflow: hidden;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #102033;
+      color: #ffffff;
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    th, td {
+      border: 1px solid #dbe5ee;
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+    td { color: #334155; font-size: 13px; }
+    ul, ol {
+      margin: 10px 0 18px 22px;
+      padding: 0;
+      color: #334155;
+    }
+    li { margin: 6px 0; }
+    code {
+      border: 1px solid #dbe5ee;
+      border-radius: 6px;
+      padding: 2px 5px;
+      background: #f8fafc;
+      color: #be123c;
+      font-family: Consolas, Menlo, monospace;
+      font-size: 0.92em;
+    }
+    .doc-code {
+      margin: 14px 0 22px;
+      border-radius: 8px;
+      padding: 16px;
+      overflow: auto;
+      background: #07111f;
+      color: #e2e8f0;
+      page-break-inside: avoid;
+    }
+    .doc-code code {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .callout {
+      margin: 18px 0 22px;
+      border-left: 5px solid #0f766e;
+      border-radius: 8px;
+      padding: 16px 18px;
+      background: #ecfdf5;
+      color: #134e4a;
+      font-weight: 700;
+      page-break-inside: avoid;
+    }
+    .doc-image {
+      margin: 18px 0 26px;
+      border: 1px solid #dbe5ee;
+      border-radius: 8px;
+      padding: 10px;
+      background: #f8fafc;
+      page-break-inside: avoid;
+    }
+    .doc-image img {
+      width: 100%;
+      max-height: 560px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #e2e8f0;
+    }
+    .doc-image figcaption {
+      margin-top: 8px;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+    @media print {
+      body { background: #ffffff; }
+      main { box-shadow: none; }
+      h1, h2, h3, table, .doc-code, .callout, .doc-image { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cover">
+  <p class="doc-label">Professional Project Documentation</p>
+  <h1>CodeCraft CKE Converter</h1>
+  <p class="subtitle">A premium Code to CKEditor-compatible HTML converter built with React, Vite, Tailwind CSS, Framer Motion, Prism.js, DOMPurify, js-beautify, and Lucide React.</p>
+  <div class="cover-grid">
+    <span>Version: 1.0.0</span>
+    <span>Project Type: Frontend SaaS Tool</span>
+    <span>Documentation Date: May 7, 2026</span>
+  </div>
+</div>
+<h1>Project Introduction</h1>
+<p>CodeCraft CKE Converter is a professional web application that lets users paste code, upload code files, automatically detect the programming or markup language, beautify the input, convert it into safe CKEditor-compatible HTML, preview the final result, copy the generated HTML, and download it as a file.</p>
+<p>The project is designed to feel like a real SaaS developer tool. It includes a sticky product header, premium glass-style panels, smooth motion, responsive editor panels, syntax-highlighted previews, file drag-and-drop, loading states, empty states, toast notifications, keyboard shortcuts, dark/light mode, and local conversion history.</p>
+<aside class="callout">This project is intentionally client-side. Code stays inside the user's browser, which is safer for private snippets and makes the tool simple to deploy on Vercel, Netlify, GitHub Pages, or any static hosting platform.</aside>
+<h1>Feature Summary</h1>
+<table>
+<thead><tr>
+<th>Feature</th>
+<th>What It Does</th>
+<th>User Benefit</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Paste code</td>
+<td>The textarea accepts raw code snippets</td>
+<td>Fast manual workflow</td>
+</tr>
+<tr>
+<td>File upload</td>
+<td>Browse and import common code files</td>
+<td>Beginner-friendly file workflow</td>
+</tr>
+<tr>
+<td>Drag and drop</td>
+<td>Drop a code file on the upload zone</td>
+<td>Modern SaaS interaction</td>
+</tr>
+<tr>
+<td>Auto detection</td>
+<td>Detects file extension and code patterns</td>
+<td>Fewer manual choices</td>
+</tr>
+<tr>
+<td>Beautify</td>
+<td>Formats HTML, CSS, JS, JSX, JSON, XML, PHP, and Markdown</td>
+<td>Cleaner output before publishing</td>
+</tr>
+<tr>
+<td>CKE HTML conversion</td>
+<td>Produces CKEditor-compatible <code>&lt;pre&gt;&lt;code&gt;</code> output</td>
+<td>Easy paste into editor systems</td>
+</tr>
+<tr>
+<td>XSS protection</td>
+<td>Escapes code and sanitizes generated markup</td>
+<td>Safer previews and exports</td>
+</tr>
+<tr>
+<td>Live preview</td>
+<td>Shows highlighted preview instantly</td>
+<td>Confidence before copy/download</td>
+</tr>
+<tr>
+<td>Copy output</td>
+<td>Copies final HTML to clipboard</td>
+<td>Fast publishing workflow</td>
+</tr>
+<tr>
+<td>Download output</td>
+<td>Saves final HTML as a file</td>
+<td>Useful for handoff and storage</td>
+</tr>
+<tr>
+<td>Dark/light mode</td>
+<td>Stores theme preference locally</td>
+<td>Comfortable for different users</td>
+</tr>
+<tr>
+<td>History</td>
+<td>Stores recent conversions in localStorage</td>
+<td>Easy restore without server storage</td>
+</tr>
+<tr>
+<td>Toasts</td>
+<td>Shows success, warning, info, and error messages</td>
+<td>Clear feedback</td>
+</tr>
+<tr>
+<td>Keyboard shortcuts</td>
+<td>Speeds up convert, beautify, copy, and modal access</td>
+<td>Professional power-user workflow</td>
+</tr>
+</tbody></table>
+<h1>Required Software</h1>
+<p>Before running the project, install these applications.</p>
+<table>
+<thead><tr>
+<th>Software</th>
+<th>Recommended Version</th>
+<th>Why It Is Needed</th>
+<th>Official Download Link</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Visual Studio Code</td>
+<td>Latest stable</td>
+<td>Code editor for opening, editing, searching, and managing project files</td>
+<td><a href="https://code.visualstudio.com/download">https://code.visualstudio.com/download</a></td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td>Current LTS shown on the official website</td>
+<td>Runs Vite, React build tools, npm scripts, and package installation</td>
+<td><a href="https://nodejs.org/en/download">https://nodejs.org/en/download</a></td>
+</tr>
+<tr>
+<td>npm</td>
+<td>Included with Node.js</td>
+<td>Installs libraries and runs project commands</td>
+<td>Installed automatically with Node.js</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Latest stable</td>
+<td>Version control, GitHub deployment, and project sharing</td>
+<td><a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a></td>
+</tr>
+<tr>
+<td>Modern browser</td>
+<td>Latest Chrome, Edge, Firefox, or Safari</td>
+<td>Runs the web application and browser APIs such as clipboard, FileReader, and localStorage</td>
+<td><a href="https://www.google.com/chrome/">Chrome</a>, <a href="https://www.microsoft.com/edge/download">Edge</a>, <a href="https://www.mozilla.org/firefox/new/">Firefox</a></td>
+</tr>
+</tbody></table>
+<h2>How to Install VS Code</h2>
+<ol>
+<li>Open <a href="https://code.visualstudio.com/download">https://code.visualstudio.com/download</a>.</li>
+<li>Download the installer for your operating system.</li>
+<li>Run the installer.</li>
+<li>Keep the default options unless your teacher or company gives a different rule.</li>
+<li>Open VS Code.</li>
+<li>Choose <code>File &gt; Open Folder</code>.</li>
+<li>Select the <code>code-to-cke-editor-converter</code> folder.</li>
+</ol>
+<h2>How to Install Node.js and npm</h2>
+<ol>
+<li>Open <a href="https://nodejs.org/en/download">https://nodejs.org/en/download</a>.</li>
+<li>Download the LTS installer shown on the website.</li>
+<li>Run the installer.</li>
+<li>Keep <code>npm package manager</code> selected.</li>
+<li>Finish installation.</li>
+<li>Open a new terminal.</li>
+<li>Run:</li>
+</ol>
+<pre class="doc-code"><code>node -v
+npm -v</code></pre>
+<p>If both commands print version numbers, Node.js and npm are installed correctly.</p>
+<h2>How to Install Git</h2>
+<ol>
+<li>Open <a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a>.</li>
+<li>Download Git for your operating system.</li>
+<li>Run the installer.</li>
+<li>Beginners can keep default settings.</li>
+<li>Open a new terminal.</li>
+<li>Run:</li>
+</ol>
+<pre class="doc-code"><code>git --version</code></pre>
+<p>If the command prints a Git version, installation is complete.</p>
+<h1>Complete Installation Guide</h1>
+<h2>Step 1: Open the Project Folder</h2>
+<p>Open VS Code, click <code>File &gt; Open Folder</code>, and select:</p>
+<pre class="doc-code"><code>code-to-cke-editor-converter</code></pre>
+<p>This folder contains <code>package.json</code>, <code>src</code>, <code>docs</code>, <code>public</code>, and project configuration files.</p>
+<h2>Step 2: Open the Terminal</h2>
+<p>Inside VS Code:</p>
+<ol>
+<li>Click <code>Terminal</code>.</li>
+<li>Click <code>New Terminal</code>.</li>
+<li>Confirm the terminal path ends with <code>code-to-cke-editor-converter</code>.</li>
+</ol>
+<p>If you are outside the folder, run:</p>
+<pre class="doc-code"><code>cd code-to-cke-editor-converter</code></pre>
+<h2>Step 3: Install Dependencies</h2>
+<p>Run:</p>
+<pre class="doc-code"><code>npm install</code></pre>
+<p>This reads <code>package.json</code>, downloads required libraries, and creates the <code>node_modules</code> folder.</p>
+<h2>Step 4: Start the Development Server</h2>
+<p>Run:</p>
+<pre class="doc-code"><code>npm run dev</code></pre>
+<p>Vite will print a local URL, usually:</p>
+<pre class="doc-code"><code>http://localhost:5173</code></pre>
+<p>Open that URL in your browser.</p>
+<h2>Step 5: Build for Production</h2>
+<p>Run:</p>
+<pre class="doc-code"><code>npm run build</code></pre>
+<p>This creates a <code>dist</code> folder containing optimized production files.</p>
+<h2>Step 6: Preview Production Build</h2>
+<p>Run:</p>
+<pre class="doc-code"><code>npm run preview</code></pre>
+<p>This serves the <code>dist</code> folder locally so you can test the production version before deployment.</p>
+<h1>Complete Dependency Guide</h1>
+<p>The project uses a modern React frontend stack. Every dependency has a clear purpose.</p>
+<table>
+<thead><tr>
+<th>Library</th>
+<th>Type</th>
+<th>Purpose</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>React</td>
+<td>Runtime dependency</td>
+<td>Builds the component-based user interface</td>
+</tr>
+<tr>
+<td>React DOM</td>
+<td>Runtime dependency</td>
+<td>Mounts React into the browser DOM</td>
+</tr>
+<tr>
+<td>Vite</td>
+<td>Development dependency</td>
+<td>Fast dev server and production build tool</td>
+</tr>
+<tr>
+<td>@vitejs/plugin-react</td>
+<td>Development dependency</td>
+<td>Adds React support to Vite</td>
+</tr>
+<tr>
+<td>Tailwind CSS</td>
+<td>Development dependency</td>
+<td>Utility-first styling system</td>
+</tr>
+<tr>
+<td>PostCSS</td>
+<td>Development dependency</td>
+<td>CSS transformation pipeline used by Tailwind</td>
+</tr>
+<tr>
+<td>Autoprefixer</td>
+<td>Development dependency</td>
+<td>Adds browser prefixes for CSS compatibility</td>
+</tr>
+<tr>
+<td>Framer Motion</td>
+<td>Runtime dependency</td>
+<td>Smooth animations, transitions, and modal/toast motion</td>
+</tr>
+<tr>
+<td>Prism.js</td>
+<td>Runtime dependency</td>
+<td>Syntax highlighting for code preview</td>
+</tr>
+<tr>
+<td>DOMPurify</td>
+<td>Runtime dependency</td>
+<td>Sanitizes generated HTML to reduce XSS risk</td>
+</tr>
+<tr>
+<td>js-beautify</td>
+<td>Runtime dependency</td>
+<td>Beautifies HTML, CSS, JavaScript, JSX, JSON, XML, and snippets</td>
+</tr>
+<tr>
+<td>Lucide React</td>
+<td>Runtime dependency</td>
+<td>Clean professional SVG icons</td>
+</tr>
+<tr>
+<td>ESLint</td>
+<td>Development dependency</td>
+<td>Finds code quality problems</td>
+</tr>
+</tbody></table>
+<h2>React</h2>
+<p>React is used because the app has multiple interactive states: source code, selected language, detected language, generated output, preview tab, theme mode, toast notifications, history, modal visibility, and file import state. React makes these states predictable.</p>
+<p>Install command:</p>
+<pre class="doc-code"><code>npm install react react-dom</code></pre>
+<p>Example usage:</p>
+<pre class="doc-code"><code>function Button({ children, onClick }) {
+  return &lt;button onClick={onClick}&gt;{children}&lt;/button&gt;;
+}</code></pre>
+<h2>Vite</h2>
+<p>Vite provides a fast local development server and optimized production builds. It is simpler and faster than older bundlers for a modern React application.</p>
+<p>Install command:</p>
+<pre class="doc-code"><code>npm install -D vite @vitejs/plugin-react</code></pre>
+<p>Example command:</p>
+<pre class="doc-code"><code>npm run dev</code></pre>
+<h2>Tailwind CSS</h2>
+<p>Tailwind CSS is used for layout, spacing, typography, responsive behavior, dark mode utilities, and rapid professional UI development. Custom CSS variables are also used for the premium theme tokens.</p>
+<p>Install command:</p>
+<pre class="doc-code"><code>npm install -D tailwindcss postcss autoprefixer</code></pre>
+<p>Example usage:</p>
+<pre class="doc-code"><code>&lt;section className=&quot;grid gap-5 lg:grid-cols-2&quot;&gt;
+  &lt;Editor /&gt;
+  &lt;Preview /&gt;
+&lt;/section&gt;</code></pre>
+<h2>Framer Motion</h2>
+<p>Framer Motion powers smooth entrance animations, modal transitions, feature-card reveal effects, and toast animations.</p>
+<p>Install command:</p>
+<pre class="doc-code"><code>npm install framer-motion</code></pre>
+<p>Example usage:</p>
+<pre class="doc-code"><code>&lt;motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}&gt;
+  Premium animation
+&lt;/motion.div&gt;</code></pre>
+<h2>Prism.js</h2>
+<p>Prism.js provides syntax highlighting for the live preview. The app imports only the needed language components: markup, CSS, JavaScript, JSX, JSON, Markdown, and PHP.</p>
+<p>Install command:</p>
+<pre class="doc-code"><code>npm install prismjs</code></pre>
+<p>Example usage:</p>
+<pre class="doc-code"><code>const highlighted = Prism.highlight(code, Prism.languages.javascript, &quot;javascript&quot;);</code></pre>
+<h2>DOMPurify</h2>
+<p>DOMPurify sanitizes generated HTML before preview and export. This is important because the app handles user-provided code, and unsafe strings must never be rendered directly.</p>
+<p>Install command:</p>
+<pre class="doc-code"><code>npm install dompurify</code></pre>
+<p>Example usage:</p>
+<pre class="doc-code"><code>const cleanHtml = DOMPurify.sanitize(generatedHtml);</code></pre>
+<h2>js-beautify</h2>
+<p>js-beautify formats code so output is clean and readable. It handles HTML, CSS, JavaScript, JSX-style JavaScript, JSON through parser formatting, and XML-like markup.</p>
+<p>Install command:</p>
+<pre class="doc-code"><code>npm install js-beautify</code></pre>
+<p>Example usage:</p>
+<pre class="doc-code"><code>import { html } from &quot;js-beautify&quot;;
+const clean = html(rawHtml, { indent_size: 2 });</code></pre>
+<h2>Lucide React</h2>
+<p>Lucide React provides consistent, modern SVG icons for buttons, cards, tabs, alerts, and navigation. It keeps the UI looking clean and professional.</p>
+<p>Install command:</p>
+<pre class="doc-code"><code>npm install lucide-react</code></pre>
+<p>Example usage:</p>
+<pre class="doc-code"><code>import { Copy } from &quot;lucide-react&quot;;
+&lt;button&gt;&lt;Copy size={18} /&gt; Copy&lt;/button&gt;</code></pre>
+<h2>React Icons</h2>
+<p>React Icons is not installed in this project because Lucide React already provides a consistent icon family. Using one icon family keeps stroke width, spacing, and visual style more professional.</p>
+<h1>Complete Folder Structure</h1>
+<pre class="doc-code"><code>code-to-cke-editor-converter/
+  docs/
+    PROJECT_DOCUMENTATION.md
+    documentation.html
+    CodeCraft-CKE-Converter-Documentation.pdf
+    screenshots/
+      desktop-preview.png
+      mobile-preview.png
+  public/
+    docs/
+      documentation.html
+      CodeCraft-CKE-Converter-Documentation.pdf
+  scripts/
+    generate-docs-pdf.cjs
+  src/
+    assets/
+    components/
+      CodeInputPanel.jsx
+      EmptyState.jsx
+      FeatureGrid.jsx
+      Footer.jsx
+      Header.jsx
+      HeroPanel.jsx
+      HistoryPanel.jsx
+      OutputPanel.jsx
+      ShortcutModal.jsx
+      SkeletonLoader.jsx
+      ToastStack.jsx
+      Tooltip.jsx
+    data/
+      features.js
+    styles/
+      index.css
+    utils/
+      converter.js
+      history.js
+      languageDetection.js
+    App.jsx
+    main.jsx
+  .gitignore
+  eslint.config.js
+  index.html
+  package.json
+  postcss.config.js
+  README.md
+  tailwind.config.js
+  vite.config.js</code></pre>
+<h1>File Purpose Explanation</h1>
+<table>
+<thead><tr>
+<th>File</th>
+<th>Purpose</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>package.json</code></td>
+<td>Stores project metadata, npm scripts, dependencies, and dev dependencies</td>
+</tr>
+<tr>
+<td><code>index.html</code></td>
+<td>Main HTML entry used by Vite</td>
+</tr>
+<tr>
+<td><code>vite.config.js</code></td>
+<td>Vite configuration for React and dev server behavior</td>
+</tr>
+<tr>
+<td><code>tailwind.config.js</code></td>
+<td>Tailwind dark mode, content paths, fonts, shadows, and animation tokens</td>
+</tr>
+<tr>
+<td><code>postcss.config.js</code></td>
+<td>Connects Tailwind and Autoprefixer to the CSS build pipeline</td>
+</tr>
+<tr>
+<td><code>eslint.config.js</code></td>
+<td>Defines code quality rules</td>
+</tr>
+<tr>
+<td><code>src/main.jsx</code></td>
+<td>Mounts React into the page</td>
+</tr>
+<tr>
+<td><code>src/App.jsx</code></td>
+<td>Main application composition and state management</td>
+</tr>
+<tr>
+<td><code>src/components/Header.jsx</code></td>
+<td>Sticky navbar, brand, docs link, theme toggle, shortcut button</td>
+</tr>
+<tr>
+<td><code>src/components/HeroPanel.jsx</code></td>
+<td>Premium first viewport and product preview</td>
+</tr>
+<tr>
+<td><code>src/components/CodeInputPanel.jsx</code></td>
+<td>Textarea, language selector, file browse, drag-and-drop upload</td>
+</tr>
+<tr>
+<td><code>src/components/OutputPanel.jsx</code></td>
+<td>HTML output, preview tab, security tab, copy/download actions</td>
+</tr>
+<tr>
+<td><code>src/components/HistoryPanel.jsx</code></td>
+<td>Recent conversions saved in localStorage</td>
+</tr>
+<tr>
+<td><code>src/components/FeatureGrid.jsx</code></td>
+<td>Professional feature cards</td>
+</tr>
+<tr>
+<td><code>src/components/ShortcutModal.jsx</code></td>
+<td>Keyboard shortcuts popup</td>
+</tr>
+<tr>
+<td><code>src/components/ToastStack.jsx</code></td>
+<td>Animated toast notification system</td>
+</tr>
+<tr>
+<td><code>src/components/SkeletonLoader.jsx</code></td>
+<td>Loading shimmer UI</td>
+</tr>
+<tr>
+<td><code>src/components/EmptyState.jsx</code></td>
+<td>Empty output placeholder</td>
+</tr>
+<tr>
+<td><code>src/components/Tooltip.jsx</code></td>
+<td>Hover labels for compact icon buttons</td>
+</tr>
+<tr>
+<td><code>src/components/Footer.jsx</code></td>
+<td>Security and deployment-ready footer</td>
+</tr>
+<tr>
+<td><code>src/data/features.js</code></td>
+<td>Feature-card content and icon mapping</td>
+</tr>
+<tr>
+<td><code>src/utils/converter.js</code></td>
+<td>Escaping, sanitization, beautification, Prism preview, CKE HTML generation</td>
+</tr>
+<tr>
+<td><code>src/utils/languageDetection.js</code></td>
+<td>File-extension and content-based language detection</td>
+</tr>
+<tr>
+<td><code>src/utils/history.js</code></td>
+<td>Local history load/save helpers</td>
+</tr>
+<tr>
+<td><code>src/styles/index.css</code></td>
+<td>Tailwind imports, design tokens, custom components, responsive styling, animations</td>
+</tr>
+<tr>
+<td><code>scripts/generate-docs-pdf.cjs</code></td>
+<td>Builds the professional HTML and PDF documentation</td>
+</tr>
+</tbody></table>
+<h1>Frontend Explanation</h1>
+<p>The frontend is a React single-page application. The main state lives in <code>App.jsx</code>.</p>
+<p>Important state values:</p>
+<table>
+<thead><tr>
+<th>State</th>
+<th>Purpose</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td>Stores the user's pasted or uploaded source code</td>
+</tr>
+<tr>
+<td><code>selectedLanguage</code></td>
+<td>Stores manual language selection or <code>auto</code></td>
+</tr>
+<tr>
+<td><code>detectedLanguage</code></td>
+<td>Computed from source code patterns</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>Final language used for conversion</td>
+</tr>
+<tr>
+<td><code>conversion</code></td>
+<td>Generated CKEditor-compatible HTML and security notes</td>
+</tr>
+<tr>
+<td><code>previewHtml</code></td>
+<td>Syntax-highlighted safe preview</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td>Dark/light mode preference</td>
+</tr>
+<tr>
+<td><code>history</code></td>
+<td>Recent conversions stored locally</td>
+</tr>
+<tr>
+<td><code>toasts</code></td>
+<td>Notification messages</td>
+</tr>
+<tr>
+<td><code>isConverting</code></td>
+<td>Controls loading animation</td>
+</tr>
+<tr>
+<td><code>isShortcutOpen</code></td>
+<td>Controls keyboard shortcut modal</td>
+</tr>
+</tbody></table>
+<p>The UI is split into reusable components so the code is maintainable. The editor input, output preview, history, modal, toast system, header, footer, and features are separate files.</p>
+<h1>Backend Explanation</h1>
+<p>This project does not require a traditional backend server. All conversion work happens in the browser.</p>
+<p>Why no backend is used:</p>
+<table>
+<thead><tr>
+<th>Reason</th>
+<th>Explanation</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Privacy</td>
+<td>User code does not need to leave the browser</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Conversion happens instantly without API latency</td>
+</tr>
+<tr>
+<td>Deployment simplicity</td>
+<td>Static hosting is enough</td>
+</tr>
+<tr>
+<td>Lower cost</td>
+<td>No server, database, or API billing required</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Fewer network surfaces reduce risk</td>
+</tr>
+</tbody></table>
+<p>The Vite development server is only used during development. It is not an application backend. In production, the app builds into static files inside <code>dist</code>.</p>
+<p>Future backend possibilities:</p>
+<ul>
+<li>User accounts</li>
+<li>Cloud history sync</li>
+<li>Team workspaces</li>
+<li>API-based conversion endpoint</li>
+<li>Admin dashboard</li>
+<li>Analytics</li>
+<li>Saved presets</li>
+</ul>
+<h1>Conversion Logic Explanation</h1>
+<p>The conversion pipeline is:</p>
+<ol>
+<li>Receive code from paste, textarea input, file upload, or drag-and-drop.</li>
+<li>Detect language using file extension and code patterns.</li>
+<li>Beautify code when the user clicks <code>Beautify</code>.</li>
+<li>Normalize line endings.</li>
+<li>Escape HTML-sensitive characters such as <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, <code>&quot;</code>, and <code>'</code>.</li>
+<li>Wrap escaped code inside CKEditor-friendly <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>, <code>&lt;pre&gt;</code>, and <code>&lt;code&gt;</code> tags.</li>
+<li>Add <code>data-cke-preserve-whitespace=&quot;true&quot;</code> to help preserve code formatting.</li>
+<li>Sanitize the generated HTML with DOMPurify.</li>
+<li>Show the generated HTML and safe highlighted preview.</li>
+<li>Allow copy or download.</li>
+</ol>
+<p>Example final output:</p>
+<pre class="doc-code"><code>&lt;figure class=&quot;code-block cke-code-card&quot; data-language=&quot;JavaScript&quot;&gt;
+  &lt;figcaption class=&quot;code-block__caption&quot;&gt;JavaScript code&lt;/figcaption&gt;
+  &lt;pre data-cke-preserve-whitespace=&quot;true&quot;&gt;&lt;code class=&quot;language-javascript&quot;&gt;const value = 10;&lt;/code&gt;&lt;/pre&gt;
+&lt;/figure&gt;</code></pre>
+<h1>Language Support</h1>
+<table>
+<thead><tr>
+<th>Language</th>
+<th>Detection Method</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>HTML</td>
+<td><code>.html</code>, <code>.htm</code>, HTML tags</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td><code>.css</code>, selector and declaration patterns</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>.js</code>, <code>.mjs</code>, <code>.cjs</code>, JS keywords</td>
+</tr>
+<tr>
+<td>Bootstrap</td>
+<td>HTML with Bootstrap classes such as <code>container</code>, <code>row</code>, <code>btn</code>, <code>navbar</code></td>
+</tr>
+<tr>
+<td>Tailwind</td>
+<td>HTML with Tailwind utilities such as <code>flex</code>, <code>grid</code>, <code>px-6</code>, <code>text-*</code>, <code>sm:*</code></td>
+</tr>
+<tr>
+<td>React JSX</td>
+<td><code>.jsx</code>, <code>.tsx</code>, React imports, JSX component tags</td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td><code>.md</code>, headings, links, fenced code blocks</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td><code>.json</code>, valid JSON parsing</td>
+</tr>
+<tr>
+<td>XML</td>
+<td><code>.xml</code>, XML declaration, XML-like markup</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td><code>.php</code>, <code>&lt;?php</code>, PHP variables</td>
+</tr>
+<tr>
+<td>Generic code block</td>
+<td>Fallback for unknown snippets</td>
+</tr>
+</tbody></table>
+<h1>UI/UX Explanation</h1>
+<p>The interface is built like a premium SaaS tool:</p>
+<ul>
+<li>Sticky translucent header for persistent navigation.</li>
+<li>Strong brand mark and compact product identity.</li>
+<li>Hero section with a direct product promise and live product-style preview.</li>
+<li>Editor workspace visible immediately after the hero.</li>
+<li>Two-panel editor for source and output.</li>
+<li>Right-side control panel for conversion actions and history.</li>
+<li>Glass-style cards with restrained shadows.</li>
+<li>Clear language chips and sanitized status labels.</li>
+<li>Segmented output tabs for HTML, preview, and security.</li>
+<li>Toast notifications for user feedback.</li>
+<li>Modal for keyboard shortcuts.</li>
+<li>Responsive layout that changes from multi-column desktop to stacked mobile panels.</li>
+</ul>
+<p>The interface avoids oversized marketing-only content. The main product experience is available immediately.</p>
+<h1>Styling Explanation</h1>
+<p>Styling is handled by Tailwind CSS plus a custom <code>src/styles/index.css</code> design system.</p>
+<p>Important styling choices:</p>
+<table>
+<thead><tr>
+<th>Styling Area</th>
+<th>Implementation</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Theme tokens</td>
+<td>CSS variables define background, surface, border, text, muted text, teal, coral, amber, indigo, and shadow colors</td>
+</tr>
+<tr>
+<td>Dark mode</td>
+<td><code>.dark</code> class changes CSS variables and works with Tailwind dark mode</td>
+</tr>
+<tr>
+<td>Cards</td>
+<td>Premium glass panels with 8px radius, subtle borders, and soft shadows</td>
+</tr>
+<tr>
+<td>Buttons</td>
+<td>Primary gradient, secondary soft-accent, ghost utility, and icon buttons</td>
+</tr>
+<tr>
+<td>Inputs</td>
+<td>Stable textarea and select dimensions with clear focus rings</td>
+</tr>
+<tr>
+<td>Code preview</td>
+<td>Dark syntax panel with Prism token colors</td>
+</tr>
+<tr>
+<td>Animations</td>
+<td>Framer Motion for page, card, modal, and toast transitions; CSS shimmer for skeleton loaders</td>
+</tr>
+<tr>
+<td>Responsiveness</td>
+<td>CSS media queries and Tailwind grid classes</td>
+</tr>
+</tbody></table>
+<h1>Responsive Explanation</h1>
+<p>The app supports desktop, laptop, tablet, and mobile.</p>
+<table>
+<thead><tr>
+<th>Screen Type</th>
+<th>Layout Behavior</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td>Hero uses two columns; workspace uses editor/output plus control sidebar</td>
+</tr>
+<tr>
+<td>Laptop</td>
+<td>Panels remain spacious but grid adapts to available width</td>
+</tr>
+<tr>
+<td>Tablet</td>
+<td>Editor and output stack into readable columns or rows depending width</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td>Panels stack vertically, buttons stretch full width, segmented tabs stack, textarea height reduces</td>
+</tr>
+</tbody></table>
+<p>Responsive techniques used:</p>
+<ul>
+<li>Mobile-first CSS.</li>
+<li>Tailwind breakpoint classes such as <code>sm</code>, <code>md</code>, <code>lg</code>, and <code>xl</code>.</li>
+<li>CSS grid with <code>minmax(0, 1fr)</code> to avoid overflow.</li>
+<li>Stable minimum panel heights.</li>
+<li>Buttons and upload areas become stacked on small screens.</li>
+<li>Text uses fixed responsive sizes through breakpoints rather than viewport-width scaling.</li>
+</ul>
+<h1>Animation Explanation</h1>
+<p>Animations are intentionally smooth and useful:</p>
+<table>
+<thead><tr>
+<th>Animation</th>
+<th>Purpose</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Hero fade-up</td>
+<td>Gives the first viewport a polished entrance</td>
+</tr>
+<tr>
+<td>Workspace fade-up</td>
+<td>Helps the app feel responsive after load</td>
+</tr>
+<tr>
+<td>Feature reveal</td>
+<td>Adds polish when scrolling</td>
+</tr>
+<tr>
+<td>Button hover lift</td>
+<td>Shows interactivity</td>
+</tr>
+<tr>
+<td>Toast entrance/exit</td>
+<td>Makes feedback visible without being harsh</td>
+</tr>
+<tr>
+<td>Modal fade/scale</td>
+<td>Makes the shortcut popup feel natural</td>
+</tr>
+<tr>
+<td>Skeleton shimmer</td>
+<td>Shows loading state during conversion</td>
+</tr>
+</tbody></table>
+<p>Accessibility is respected with <code>prefers-reduced-motion</code>, which reduces motion for users who request less animation.</p>
+<h1>Security Explanation</h1>
+<p>Security is central because the application handles user-provided code.</p>
+<h2>XSS Protection</h2>
+<p>XSS means cross-site scripting. It happens when unsafe user input is rendered as executable HTML or JavaScript. This project reduces XSS risk with two layers.</p>
+<p>Layer 1: Escape user code.</p>
+<p>Characters such as <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, <code>&quot;</code>, and <code>'</code> are converted into HTML entities. This means pasted code is displayed as text, not executed as HTML.</p>
+<p>Layer 2: Sanitize generated HTML.</p>
+<p>DOMPurify removes unsafe markup and attributes from the generated output. The converter allows only safe code-display tags and attributes.</p>
+<p>Allowed tags:</p>
+<pre class="doc-code"><code>figure, figcaption, pre, code, span, div, br</code></pre>
+<p>Allowed attributes:</p>
+<pre class="doc-code"><code>class, data-language, data-cke-preserve-whitespace</code></pre>
+<h2>Safe Preview</h2>
+<p>The preview uses sanitized HTML. Raw source code is never directly inserted into <code>dangerouslySetInnerHTML</code>.</p>
+<h2>Local-Only Data</h2>
+<p>The app does not send source code to a backend. History is stored in <code>localStorage</code> on the user's own browser.</p>
+<h2>File Upload Safety</h2>
+<p>Files are read as text with the browser FileReader API. The app also blocks files larger than 1 MB to reduce memory and performance problems.</p>
+<h1>Optimization Explanation</h1>
+<p>Optimization choices:</p>
+<ul>
+<li>Vite provides fast development and optimized builds.</li>
+<li>Components are split by responsibility to keep React rendering predictable.</li>
+<li><code>useMemo</code> prevents unnecessary conversion and preview work.</li>
+<li>Local history is limited to 8 items.</li>
+<li>File size is limited to 1 MB.</li>
+<li>Prism language imports are limited to the languages this app supports.</li>
+<li>The app uses static deployment, so production hosting can be cached by CDN.</li>
+<li>CSS variables avoid repeating color values across the stylesheet.</li>
+</ul>
+<h1>Keyboard Shortcuts</h1>
+<table>
+<thead><tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>Ctrl / Cmd + Enter</code></td>
+<td>Convert current code</td>
+</tr>
+<tr>
+<td><code>Ctrl / Cmd + B</code></td>
+<td>Beautify source code</td>
+</tr>
+<tr>
+<td><code>Ctrl / Cmd + Shift + C</code></td>
+<td>Copy output</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Open keyboard shortcut modal</td>
+</tr>
+</tbody></table>
+<h1>Screenshots Section</h1>
+<p>The documentation package includes a screenshots folder. After verification, generated screenshots are stored here:</p>
+<p><figure class="doc-image"><img src="screenshots/desktop-preview.png" alt="Desktop application screenshot" /><figcaption>Desktop application screenshot</figcaption></figure></p>
+<p><figure class="doc-image"><img src="screenshots/mobile-preview.png" alt="Mobile application screenshot" /><figcaption>Mobile application screenshot</figcaption></figure></p>
+<h1>How to Use the Application</h1>
+<h2>Paste Code</h2>
+<ol>
+<li>Open the app in your browser.</li>
+<li>Find the <code>Paste or upload code</code> panel.</li>
+<li>Click inside the code textarea.</li>
+<li>Paste your code.</li>
+<li>Keep language mode as <code>Auto detect</code> or choose a language manually.</li>
+<li>Click <code>Convert to CKE HTML</code>.</li>
+</ol>
+<h2>Upload a File</h2>
+<ol>
+<li>Click <code>Browse</code>.</li>
+<li>Choose a supported code file.</li>
+<li>The app reads the file as text.</li>
+<li>The app detects the language using filename and content.</li>
+<li>Click <code>Convert to CKE HTML</code>.</li>
+</ol>
+<h2>Drag and Drop a File</h2>
+<ol>
+<li>Open the folder containing your code file.</li>
+<li>Drag the file onto the drop zone.</li>
+<li>Release the mouse.</li>
+<li>The code appears in the editor.</li>
+</ol>
+<h2>Beautify Code</h2>
+<ol>
+<li>Paste or upload code.</li>
+<li>Click <code>Beautify</code>.</li>
+<li>The app formats the code with clean indentation.</li>
+<li>Review the result.</li>
+<li>Convert again if needed.</li>
+</ol>
+<h2>Copy Output</h2>
+<ol>
+<li>Generate output.</li>
+<li>Click <code>Copy output</code> or <code>Copy</code>.</li>
+<li>Paste it into CKEditor source mode or wherever your workflow needs HTML.</li>
+</ol>
+<h2>Download Output</h2>
+<ol>
+<li>Generate output.</li>
+<li>Click <code>Download</code>.</li>
+<li>A <code>.html</code> file downloads to your computer.</li>
+</ol>
+<h1>Deployment Guide: Vercel</h1>
+<h2>Option 1: Deploy Using Vercel Website</h2>
+<ol>
+<li>Push your project to GitHub.</li>
+<li>Open <a href="https://vercel.com">https://vercel.com</a>.</li>
+<li>Sign in.</li>
+<li>Click <code>Add New</code>.</li>
+<li>Click <code>Project</code>.</li>
+<li>Import your GitHub repository.</li>
+<li>Vercel usually detects Vite automatically.</li>
+<li>Confirm these settings:</li>
+</ol>
+<pre class="doc-code"><code>Framework Preset: Vite
+Build Command: npm run build
+Output Directory: dist
+Install Command: npm install</code></pre>
+<ol>
+<li>Click <code>Deploy</code>.</li>
+</ol>
+<h2>Option 2: Deploy Using Vercel CLI</h2>
+<p>Install the CLI:</p>
+<pre class="doc-code"><code>npm install -g vercel</code></pre>
+<p>Deploy:</p>
+<pre class="doc-code"><code>vercel</code></pre>
+<p>Production deploy:</p>
+<pre class="doc-code"><code>vercel --prod</code></pre>
+<h1>Deployment Guide: Netlify</h1>
+<h2>Option 1: Deploy Using Netlify Website</h2>
+<ol>
+<li>Push the project to GitHub.</li>
+<li>Open <a href="https://www.netlify.com">https://www.netlify.com</a>.</li>
+<li>Sign in.</li>
+<li>Click <code>Add new site</code>.</li>
+<li>Choose <code>Import an existing project</code>.</li>
+<li>Connect GitHub.</li>
+<li>Select the repository.</li>
+<li>Use:</li>
+</ol>
+<pre class="doc-code"><code>Build command: npm run build
+Publish directory: dist</code></pre>
+<ol>
+<li>Click <code>Deploy</code>.</li>
+</ol>
+<h2>Option 2: Deploy Using Netlify CLI</h2>
+<p>Install CLI:</p>
+<pre class="doc-code"><code>npm install -g netlify-cli</code></pre>
+<p>Build:</p>
+<pre class="doc-code"><code>npm run build</code></pre>
+<p>Deploy preview:</p>
+<pre class="doc-code"><code>netlify deploy</code></pre>
+<p>Deploy production:</p>
+<pre class="doc-code"><code>netlify deploy --prod</code></pre>
+<h1>Deployment Guide: GitHub Pages</h1>
+<p>GitHub Pages can host the Vite <code>dist</code> folder.</p>
+<h2>Step 1: Install gh-pages</h2>
+<pre class="doc-code"><code>npm install -D gh-pages</code></pre>
+<h2>Step 2: Add Scripts</h2>
+<p>Add these scripts to <code>package.json</code>:</p>
+<pre class="doc-code"><code>{
+  &quot;scripts&quot;: {
+    &quot;predeploy&quot;: &quot;npm run build&quot;,
+    &quot;deploy&quot;: &quot;gh-pages -d dist&quot;
+  }
+}</code></pre>
+<h2>Step 3: Configure Vite Base</h2>
+<p>If your repository is named <code>code-to-cke-editor-converter</code>, update <code>vite.config.js</code>:</p>
+<pre class="doc-code"><code>export default defineConfig({
+  base: &quot;/code-to-cke-editor-converter/&quot;,
+  plugins: [react()]
+});</code></pre>
+<h2>Step 4: Deploy</h2>
+<pre class="doc-code"><code>npm run deploy</code></pre>
+<p>Then open your repository settings, go to <code>Pages</code>, and confirm the deployed branch.</p>
+<h1>Troubleshooting Guide</h1>
+<table>
+<thead><tr>
+<th>Problem</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>npm</code> is not recognized</td>
+<td>Node.js is not installed or terminal was not restarted</td>
+<td>Install Node.js, close terminal, open a new terminal</td>
+</tr>
+<tr>
+<td><code>npm install</code> fails</td>
+<td>Internet issue, proxy issue, or package registry problem</td>
+<td>Check internet, try again, or set npm proxy if required</td>
+</tr>
+<tr>
+<td>Port 5173 is busy</td>
+<td>Another dev server is using the port</td>
+<td>Vite will suggest another port, or stop the old server</td>
+</tr>
+<tr>
+<td>Blank page</td>
+<td>Install failed, build error, or browser console error</td>
+<td>Run <code>npm install</code>, then <code>npm run dev</code>, then check terminal</td>
+</tr>
+<tr>
+<td>Icons missing</td>
+<td><code>lucide-react</code> not installed</td>
+<td>Run <code>npm install</code></td>
+</tr>
+<tr>
+<td>Tailwind styles missing</td>
+<td>Tailwind or PostCSS config issue</td>
+<td>Confirm <code>tailwind.config.js</code>, <code>postcss.config.js</code>, and <code>src/styles/index.css</code> exist</td>
+</tr>
+<tr>
+<td>Clipboard copy fails</td>
+<td>Browser permission or insecure context</td>
+<td>Use localhost or HTTPS, then try again</td>
+</tr>
+<tr>
+<td>File upload does not work</td>
+<td>Unsupported file or too large</td>
+<td>Use supported text files under 1 MB</td>
+</tr>
+<tr>
+<td>PDF generation fails</td>
+<td>No browser engine available</td>
+<td>Install Chrome or Edge, then run <code>npm run docs:pdf</code> again</td>
+</tr>
+<tr>
+<td>Deployment shows 404 on GitHub Pages</td>
+<td>Wrong Vite base path</td>
+<td>Set <code>base</code> in <code>vite.config.js</code> to your repository name</td>
+</tr>
+</tbody></table>
+<h1>FAQs</h1>
+<h2>Is this a CKEditor plugin?</h2>
+<p>No. It is a standalone converter tool that produces CKEditor-compatible HTML code blocks. You can paste the output into CKEditor workflows that accept HTML.</p>
+<h2>Does the app upload my code?</h2>
+<p>No. The app is client-side. Pasted and uploaded code stays in the browser.</p>
+<h2>Can it convert Bootstrap and Tailwind code?</h2>
+<p>Yes. Bootstrap and Tailwind are detected as HTML frameworks. The converter preserves code as safe text inside a code block.</p>
+<h2>Does the preview execute JavaScript?</h2>
+<p>No. Code is escaped and shown as highlighted text. It is not executed.</p>
+<h2>Can I add more languages?</h2>
+<p>Yes. Add a language entry in <code>src/utils/languageDetection.js</code>, import the matching Prism language in <code>src/utils/converter.js</code>, and update beautification rules if needed.</p>
+<h2>Can I connect this to a backend later?</h2>
+<p>Yes. A backend can be added for accounts, cloud history, team sharing, analytics, presets, or API access.</p>
+<h1>Future Upgrade Suggestions</h1>
+<p>Professional upgrades:</p>
+<ul>
+<li>Add CKEditor plugin packaging.</li>
+<li>Add Monaco Editor for advanced editing.</li>
+<li>Add side-by-side diff before and after beautification.</li>
+<li>Add custom output templates.</li>
+<li>Add team accounts and cloud sync.</li>
+<li>Add project folders and tags.</li>
+<li>Add conversion presets.</li>
+<li>Add batch file conversion.</li>
+<li>Add zipped export.</li>
+<li>Add more languages through Prism components.</li>
+<li>Add import from GitHub Gist.</li>
+<li>Add PWA offline installation.</li>
+<li>Add unit tests with Vitest.</li>
+<li>Add end-to-end tests with Playwright.</li>
+<li>Add analytics for feature usage without collecting code content.</li>
+</ul>
+<h1>Final Notes</h1>
+<p>This project is production-oriented, beginner-friendly, and professional. It demonstrates modern frontend architecture, safe HTML processing, responsive UI design, reusable components, polished animation, clean styling, deployment readiness, and complete documentation.</p>
+  </main>
+</body>
+</html>
